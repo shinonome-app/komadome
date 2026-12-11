@@ -54,7 +54,7 @@ bin/rails erb_lint --fix
 ## アーキテクチャ
 
 ### 主要技術スタック
-- **Ruby on Rails 8.0.1** (Ruby 3.4.2)
+- **Ruby on Rails 8.0.1** (Ruby 3.4.13)
 - **ViewComponent** - `app/views`ディレクトリを使わず、すべてのページテンプレートを`app/components/pages`に配置
 - **Tailwind CSS** - Node.jsを使わないスタンドアロン構成
 - **PostgreSQL** - データベース
