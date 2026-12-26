@@ -178,12 +178,11 @@
         <th class="text-left text-red-800 w-1/6">URL：</th>
         <td><%= site.url %></td>
       </tr>
-      <% unless site.shown_note.empty? %>
+      <%# 作家ページの関連サイトは、現行サイトと同じく、備考がなくても「備考：」の行を出す (図書カードは出さない) %>
       <tr>
         <th class="text-left text-red-800 w-1/6 align-top">備考：</th>
         <td><%== site.shown_note %></td>
       </tr>
-      <% end %>
       <% end %>
     </table>
   </div>
