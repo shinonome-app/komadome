@@ -117,9 +117,9 @@
   <div class="text-right py-4">
     ［
     <a class="text-blue-700 hover:text-gray-100 hover:bg-blue-700 visited:text-purple-600 underline" href="#download">ファイルのダウンロード</a>
-    <% if work.xhtml_link.present? %>
+    <% work.html_workfiles.each do |workfile| %>
     ｜
-    <%= link_to "いますぐXHTML版で読む", work.xhtml_link&.download_url, class: "text-blue-700 hover:text-gray-100 hover:bg-blue-700 visited:text-purple-600 underline" %>
+    <%= link_to "いますぐ#{workfile.html_label}版で読む", workfile.download_url, class: "text-blue-700 hover:text-gray-100 hover:bg-blue-700 visited:text-purple-600 underline" %>
     <% end %>
     ］
   </div>
@@ -134,14 +134,6 @@
         <td><%= work.bibclasses.map(&:to_s)&.join(', ') %></td>
       </tr>
       <% end %>
-      <% if work.description.present? %>
-      <tr>
-        <th class="text-left text-red-800 align-top break-keep">作品について：</th>
-        <td class="[&_img]:inline [&_img]:align-middle">
-          <%== work.description.gsub("\r\n", "<br>").gsub("\n", "<br>") %>
-        </td>
-      </tr>
-      <% end %>
       <% if work.first_appearance.present? %>
       <tr>
         <th class="text-left text-red-800 align-top">初出：</th>
@@ -150,11 +142,21 @@
         </td>
       </tr>
       <% end %>
+      <% if work.description.present? %>
+      <tr>
+        <th class="text-left text-red-800 align-top break-keep">作品について：</th>
+        <td class="[&_img]:inline [&_img]:align-middle">
+          <%== work.description.gsub("\r\n", "<br>").gsub("\n", "<br>") %>
+        </td>
+      </tr>
+      <% end %>
 
       <tr>
         <th class="text-left text-red-800 align-top break-keep">文字遣い種別：</th>
         <td><%= work.kana_type.name %></td>
       </tr>
+      <%# 備考のない作品 (NULL か空文字列) は、欄ごと出さない (現行サイトと同じ)。link.js のタグだけの備考は、欄を出す %>
+      <% unless work.note.to_s.empty? %>
       <tr>
         <th class="text-left text-red-800 align-top">備考：</th>
         <td>
@@ -162,6 +164,7 @@
           <%= render(Pages::Cards::LinkComponent.new(work:)) %>
         </td>
       </tr>
+      <% end %>
     </table>
   </div>
 
@@ -181,16 +184,26 @@
                         person_index_pages_path(id: person.id, format: :html),
                         class: "underline text-blue-700" %></td>
       </tr>
+      <% if person.name_kana.present? %>
       <tr><th class="text-left text-red-800 w-1/6 align-top">作家名読み：</th><td><%= person.name_kana %></td></tr>
+      <% end %>
+      <% if person.name_en.present? %>
       <tr><th class="text-left text-red-800 w-1/6 align-top">ローマ字表記：</th><td><%= person.name_en %></td></tr>
+      <% end %>
+      <% unless person.born_on.to_s.empty? %>
       <tr><th class="text-left text-red-800 w-1/6 align-top">生年：</th><td><%= person.born_on %></td></tr>
+      <% end %>
+      <% unless person.died_on.to_s.empty? %>
       <tr><th class="text-left text-red-800 w-1/6 align-top">没年：</th><td><%= person.died_on %></td></tr>
+      <% end %>
+      <% unless person.description.to_s.empty? %>
       <tr>
         <th class="text-left text-red-800 w-1/6 align-top">人物について：</th>
         <td class="[&_img]:inline [&_img]:align-middle">
           <%== person.description.to_s.gsub("\r\n", "<br>").gsub("\n", "<br>") %>
         </td>
       </tr>
+      <% end %>
     </table>
     <% end %>
   </div>
@@ -203,13 +216,21 @@
     <hr class="border-gray-400 my-2">
     <% end %>
     <table summary="底本データ" class="w-full">
+      <% unless book.title.to_s.empty? %>
       <tr><th class="text-left text-red-800 w-1/6"><%= book.booktype.name %>：</th><td><%= book.title %></td></tr>
+      <% end %>
+      <% unless book.publisher.to_s.empty? %>
       <tr><th class="text-left text-red-800">出版社：</th><td><%= book.publisher %></td></tr>
+      <% end %>
+      <% unless book.first_pubdate.to_s.empty? %>
       <tr><th class="text-left text-red-800">初版発行日：</th><td><%= book.first_pubdate %></td></tr>
-      <% if book.input_edition.present? %>
+      <% end %>
+      <%# 行を出すかどうかは、現行サイトと同じく「空文字列でないか」で決める (全角空白だけの値は、見出しを出す) %>
+      <%# 「入力に使用」「校正に使用」は底本 (booktype 1) にだけ出す。現行サイトと同じで、親本には登録があっても出さない %>
+      <% if book.booktype_id == 1 && !book.input_edition.to_s.empty? %>
       <tr><th class="text-left text-red-800">入力に使用：</th><td><%= book.input_edition %></td></tr>
       <% end %>
-      <% if book.proof_edition.present? %>
+      <% if book.booktype_id == 1 && !book.proof_edition.to_s.empty? %>
       <tr><th class="text-left text-red-800">校正に使用：</th><td><%= book.proof_edition %></td></tr>
       <% end %>
     </table>
@@ -306,7 +327,7 @@
   <h2 class="flex py-1 px-5 text-2xl font-semibold bg-gray-300 border border-y-gray-500">関連サイトデータ</h2>
   <div class="p-4">
     <table summary="関連サイト">
-      <% work.sites.order(:id).each do |site| %>
+      <% work.card_sites.each do |site| %>
       <tr>
         <th class="text-left text-red-800 w-1/6">サイト名：</th>
         <td><%= site.name %></td>
