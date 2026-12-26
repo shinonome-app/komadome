@@ -38,6 +38,8 @@ jobs:
           DATABASE_USER: postgres
           DATABASE_PASS: postgres
           DATABASE_HOST: localhost
+      - name: prepare TailwindCSS
+        run: bundle exec rails tailwindcss:build
       - name: rspec
         run: bundle exec rspec
         env:
