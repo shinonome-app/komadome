@@ -68,7 +68,7 @@
             <%= work.subtitle %>
           </td>
           <td class="bg-white border-double border-2 border-gray-800"><%= work.kana_type.name %></td>
-          <td class="bg-white border-double border-2 border-gray-800"><%= work.first_author&.name %>(<%= work.first_author&.id %>)</td>
+          <td class="bg-white border-double border-2 border-gray-800"><% if work.first_author %><%= work.first_author.name %>(<%= work.first_author.id %>)<% end %></td>
           <td class="bg-white border-double border-2 border-gray-800"><%= work.first_author&.original_person&.name %></td>
           <td class="bg-white border-double border-2 border-gray-800"><%= work.translator_text %></td>
           <td class="bg-white border-double border-2 border-gray-800"><%= work.inputer_text %><br><%= work.proofreader_text %></td>
