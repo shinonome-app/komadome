@@ -64,28 +64,38 @@
           <% end %>
         </td>
       </tr>
+      <% if author.name_kana.present? %>
       <tr>
         <th class="text-left text-red-800 w-1/6">作家名読み：</th>
         <td><%= author.name_kana %></td>
       </tr>
+      <% end %>
+      <% if author.name_en.present? %>
       <tr>
         <th class="text-left text-red-800 w-1/6">ローマ字表記：</th>
         <td><%= author.name_en %></td>
       </tr>
+      <% end %>
+      <% if !author.born_on.to_s.empty? %>
       <tr>
         <th class="text-left text-red-800 w-1/6">生年：</th>
         <td><%= author.born_on %></td>
       </tr>
+      <% end %>
+      <% if !author.died_on.to_s.empty? %>
       <tr>
         <th class="text-left text-red-800 w-1/6">没年：</th>
         <td><%= author.died_on %></td>
       </tr>
+      <% end %>
+      <% unless author.description.to_s.empty? %>
       <tr>
         <th class="text-left text-red-800 w-1/6">人物について：</th>
         <td class="[&_img]:inline [&_img]:align-middle [&_a]:text-blue-600 [&_a]:underline [&_a]:hover:text-gray-900">
           <%== author.description %>
         </td>
       </tr>
+      <% end %>
     </table>
     <% if author.copyright? %>
     <div class="bg-white my-2 py-1">
@@ -120,7 +130,7 @@
                     class: "text-blue-700 hover:text-gray-100 hover:bg-blue-700 visited:text-purple-600 underline" %>
         <%= work.subtitle %>
         <span class="px-4">（<%= work.kana_type.name %>、作品ID：<%= work.id %>）</span>
-        <% work.work_people.order(:role_id, :person_id).each do |work_person| %>
+        <% work.work_people.order(:person_id, :id).each do |work_person| %>
         <% next if work_person.person_id == author.id %>
         <span class="px-8">→<a class="text-blue-700 hover:text-gray-100 hover:bg-blue-700 visited:text-purple-600 underline" href="person<%= work_person.person_id %>.html"><%= work_person.person.name %></a>(<%= work_person.role.name %>) </span>
         <% end %>
@@ -145,7 +155,7 @@
         <%= work.title %>
         <%= work.subtitle %>
         <span class="px-4">（<%= work.kana_type.name %>、作品ID：<%= work.id %>）</span>
-        <% work.work_people.order(:role_id, :person_id).each do |work_person| %>
+        <% work.work_people.order(:person_id, :id).each do |work_person| %>
         <% next if work_person.person_id == author.id %>
         <span class="px-8">→<a class="text-blue-700 hover:text-gray-100 hover:bg-blue-700 visited:text-purple-600 underline" href="person<%= work_person.person_id %>.html"><%= work_person.person.name %></a>(<%= work_person.role.name %>)
         </span>
@@ -162,11 +172,11 @@
       <% author.sites.order(:id).each do |site| %>
       <tr>
         <th class="text-left text-red-800 w-1/6">サイト名：</th>
-        <td><%= site.name %></td>
+        <td><%= link_to site.name, site.url, class: "text-blue-700 hover:text-gray-100 hover:bg-blue-700 visited:text-purple-600 underline" %></td>
       </tr>
       <tr>
         <th class="text-left text-red-800 w-1/6">URL：</th>
-        <td><%= link_to nil, site.url, class: "text-blue-700 hover:text-gray-100 hover:bg-blue-700 visited:text-purple-600 underline" %></td>
+        <td><%= site.url %></td>
       </tr>
       <% end %>
     </table>
