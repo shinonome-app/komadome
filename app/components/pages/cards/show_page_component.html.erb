@@ -1,5 +1,6 @@
 <%= render LayoutComponent.new(title: "図書カード：#{work.title} | 青空文庫",
-                               bgcolor: work.copyright? ? 'bg-rose-50' : 'bg-sky-50') do -%>
+                               bgcolor: work.copyright? ? 'bg-rose-50' : 'bg-sky-50',
+                               open_graph: open_graph) do -%>
 <div id="app" class="container mx-auto max-w-5xl">
   <div id="top" name="top">&nbsp;</div>
 
