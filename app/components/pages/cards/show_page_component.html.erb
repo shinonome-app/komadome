@@ -324,7 +324,7 @@
   <h2 class="flex py-1 px-5 text-2xl font-semibold bg-gray-300 border border-y-gray-500">関連サイトデータ</h2>
   <div class="p-4">
     <table summary="関連サイト">
-      <% work.sites.order(:id).each do |site| %>
+      <% work.card_sites.each do |site| %>
       <tr>
         <th class="text-left text-red-800 w-1/6">サイト名：</th>
         <td><%= site.name %></td>
