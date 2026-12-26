@@ -53,7 +53,7 @@
     <ol class="list-decimal">
       <% authors[kana_index].each do |person| %>
       <% next if person.unpublished_works.count == 0 %>
-      <li><a class="text-blue-700 hover:text-gray-100 hover:bg-blue-700 visited:text-purple-600 underline" href="person<%= person.id %>.html#sakuhin_list_1"><%= person.name %></a>　(作業中：<%= person.unpublished_works.count %>)　　<% if person.copyright_flag? %><strong>＊著作権存続＊</strong>　<% end %></li>
+      <li><a class="text-blue-700 hover:text-gray-100 hover:bg-blue-700 visited:text-purple-600 underline" href="person<%= person.id %>.html#sakuhin_list_2"><%= person.name %></a>　(作業中：<%= person.unpublished_works.count %>)　　<% if person.copyright_flag? %><strong>＊著作権存続＊</strong>　<% end %><% if person.other_base_people.exists? %>(<% person.other_base_people.order(:id).each do |base| %>→<a class="text-blue-700 hover:text-gray-100 hover:bg-blue-700 visited:text-purple-600 underline" href="person<%= base.id %>.html"><%= base.name %></a><% end %>)<% end %></li>
       <% end %>
     </ol>
   </div>

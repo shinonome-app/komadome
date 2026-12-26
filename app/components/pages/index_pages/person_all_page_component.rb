@@ -11,10 +11,10 @@ module Pages
         @authors = {}
         Kana.each_column_chars do |chars|
           if chars.empty?
-            @authors['その他'] = Person.with_name_firstchar('その他').in_reading_order
+            @authors['その他'] = Person.with_name_firstchar('その他').where.not(id: 0).in_reading_order
           else
             chars.each do |kana|
-              @authors[kana] = Person.with_name_firstchar(kana).in_reading_order
+              @authors[kana] = Person.with_name_firstchar(kana).where.not(id: 0).in_reading_order
             end
           end
         end
