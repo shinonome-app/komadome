@@ -9,7 +9,7 @@
 #  filesize         :integer
 #  last_updated_on  :date
 #  registered_on    :date
-#  revision_count   :integer
+#  revision_count   :integer          default(0), not null
 #  url              :text
 #  created_at       :datetime         not null
 #  updated_at       :datetime         not null
@@ -79,10 +79,14 @@ class Workfile < ApplicationRecord
   validates :compresstype_id, numericality: { only_integer: true }, if: -> { compresstype_id.present? }
   validates :file_encoding_id, presence: true # rubocop:disable Rails/RedundantPresenceValidationOnBelongsTo
   validates :file_encoding_id, numericality: { only_integer: true }, if: -> { file_encoding_id.present? }
+  validates :revision_count, numericality: { only_integer: true }
 
-  validates :url, format: { with: URI::DEFAULT_PARSER.make_regexp(%w[http https]) }, allow_blank: true
-  # ファイル名に使用可能な文字：英数字、ハイフン、アンダースコア、ドットのみ
-  validates :filename, format: { with: /\A[a-zA-Z0-9\-_.]+\z/ }, allow_blank: true
+  normalizes :url, with: ->(url) { url.strip }
+  validates :url, format: { with: HTTP_URL_FORMAT }, allow_blank: true
+  # ファイル名に使用可能な文字：英数字、ハイフン、アンダースコア、ドットのみ。
+  # `.` や `..` にならないよう先頭は英数字に限る（DB の CHECK 制約 workfiles_filename_format と同じ条件）
+  FILENAME_FORMAT = /\A[a-zA-Z0-9][a-zA-Z0-9\-_.]*\z/
+  validates :filename, format: { with: FILENAME_FORMAT }, allow_blank: true
 
   def self.parse(url, validate: true)
     # ex.
