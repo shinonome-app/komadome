@@ -17,8 +17,8 @@ module Pages
                      else
                        Work.none
                      end
-        @latest_news_entry = NewsEntry.published.order(published_on: :desc).first
-        @topics = NewsEntry.topics.order(published_on: :desc)
+        @latest_news_entry = NewsEntry.published.newest_first.first
+        @topics = NewsEntry.topics.newest_first
 
         @works_count = Work.published.count
         @works_copyright_count = Rails.cache.fetch("#{Work.last.cache_key_with_version}/copyright_count", expires_in: 24.hours) do
