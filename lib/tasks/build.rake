@@ -165,22 +165,21 @@ namespace :build do
     StaticPageBuilder.new do |builder|
       url = Rails.application.routes.url_helpers
 
-      # Process in batches to manage memory usage
-      # person_id=0 ("著者なし" placeholder) は public 公開対象から除外する
-      Person.where.not(id: 0).includes(works: [:work_people, :people, :sites, :workfiles, :work_status]).find_in_batches(batch_size: 50) do |people|
-        people.each do |person|
-          person.works.published.each do |work|
-            builder.build_html(
-              paths: [
-                url.card_path(
-                  person_id: format('%06d', person.id),
-                  card_id: work.id,
-                  format: :html
-                )
-              ]
+      # 図書カードは、作品ごとに 1 枚。最初の著者 (Work#first_author) の下にだけ置く (現行サイトと同じ)。
+      # 著者のいない作品と、最初の著者が person_id=0 ("著者なし" placeholder) の作品は、カードを作らない。
+      Work.published.find_each(batch_size: 50) do |work|
+        person_id = work.card_person_id
+        next if person_id.nil? || person_id.to_i.zero?
+
+        builder.build_html(
+          paths: [
+            url.card_path(
+              person_id: person_id,
+              card_id: work.id,
+              format: :html
             )
-          end
-        end
+          ]
+        )
       end
     end
   end
