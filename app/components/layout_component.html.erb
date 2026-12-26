@@ -4,6 +4,14 @@
     <title><%= title %></title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <% if open_graph %>
+    <meta property="og:type" content="book">
+    <meta property="og:url" content="<%= open_graph[:url] %>">
+    <meta property="og:image" content="<%= open_graph[:image] %>">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:title" content="<%= open_graph[:title] %>">
+    <meta name="twitter:card" content="summary">
+    <% end %>
     <%= stylesheet_link_tag "tailwind", "inter-font" %>
   </head>
 
