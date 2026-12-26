@@ -62,6 +62,11 @@ module Komadome
     config.i18n.default_locale = :ja
     config.active_record.default_timezone = :local
 
+    # マイグレーションは shinonome の写しで、日付は shinonome が決める。
+    # 日付を固定したビルド (KOMADOME_BUILD_DATE) では、固定した日より後のマイグレーションが
+    # 「未来の日付」として InvalidMigrationTimestampError になり、全ページがエラーページになる。
+    config.active_record.validate_migration_timestamps = false
+
     # Modify error form class to support TailwindCSS
     # config.action_view.field_error_proc = proc { |html_tag, _instance| content_tag :div, html_tag, class: 'p-1 bg-red-300 table' }
 
