@@ -14,10 +14,10 @@ module Pages
 
         @authors = []
         if @kana_all.empty?
-          @authors << Person.with_name_firstchar(nil).in_reading_order
+          @authors << Person.with_name_firstchar(nil).where.not(id: 0).in_reading_order
         else
           @kana_all.each do |kana|
-            @authors << Person.with_name_firstchar(kana).in_reading_order
+            @authors << Person.with_name_firstchar(kana).where.not(id: 0).in_reading_order
           end
         end
       end
