@@ -155,6 +155,8 @@
         <th class="text-left text-red-800 align-top break-keep">文字遣い種別：</th>
         <td><%= work.kana_type.name %></td>
       </tr>
+      <%# 備考のない作品 (NULL か空文字列) は、欄ごと出さない (現行サイトと同じ)。link.js のタグだけの備考は、欄を出す %>
+      <% unless work.note.to_s.empty? %>
       <tr>
         <th class="text-left text-red-800 align-top">備考：</th>
         <td>
@@ -162,6 +164,7 @@
           <%= render(Pages::Cards::LinkComponent.new(work:)) %>
         </td>
       </tr>
+      <% end %>
     </table>
   </div>
 
