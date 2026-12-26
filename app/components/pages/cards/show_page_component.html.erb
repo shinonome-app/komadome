@@ -214,7 +214,7 @@
   <h2 class="flex py-1 px-5 text-2xl font-semibold bg-gray-300 border border-y-gray-500"><a name="sakuhin_list_2">底本データ</a></h2>
 
   <div class="p-4">
-    <% work.original_books.each_with_index do |book, book_index| %>
+    <% work.original_books.order(:booktype_id, :id).each_with_index do |book, book_index| %>
     <% if book_index > 0 %>
     <hr class="border-gray-400 my-2">
     <% end %>
@@ -235,7 +235,7 @@
   <h2 class="flex py-1 px-5 text-2xl font-semibold bg-gray-300 border border-y-gray-500"><a name="sakuhin_list_2">耕作員データ</a></h2>
   <div class="p-4">
     <table summary="耕作員データ" class="w-full">
-      <% work.work_workers.order(:worker_role_id).each do | work_worker | %>
+      <% work.work_workers.order(:worker_role_id, :worker_id, :id).each do | work_worker | %>
       <tr>
         <th class="text-left text-red-800 w-1/6"><%= work_worker.worker_role.name %>：</th>
         <td><%= work_worker.worker.name %></td>
