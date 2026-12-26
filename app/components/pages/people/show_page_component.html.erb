@@ -178,6 +178,12 @@
         <th class="text-left text-red-800 w-1/6">URL：</th>
         <td><%= site.url %></td>
       </tr>
+      <% unless site.shown_note.empty? %>
+      <tr>
+        <th class="text-left text-red-800 w-1/6 align-top">備考：</th>
+        <td><%== site.shown_note %></td>
+      </tr>
+      <% end %>
       <% end %>
     </table>
   </div>
