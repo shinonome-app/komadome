@@ -49,10 +49,10 @@
                         class: "text-blue-700 hover:text-gray-100 hover:bg-blue-700 visited:text-purple-600 underline" %>
             <br><%= work.subtitle %>
           </td>
-          <td class="bg-white border-double border-2 border-gray-800"><%= work.author_text %></td>
-          <td class="bg-white border-double border-2 border-gray-800"><%= work.inputer_text %></td>
-          <td class="bg-white border-double border-2 border-gray-800"><%= work.proofreader_text %></td>
-          <td class="bg-white border-double border-2 border-gray-800"><%= work.translator_text %></td>
+          <td class="bg-white border-double border-2 border-gray-800"><% work.author_names.each do |name| %><div><%= name %></div><% end %></td>
+          <td class="bg-white border-double border-2 border-gray-800"><% work.inputer_names.each do |name| %><div><%= name %></div><% end %></td>
+          <td class="bg-white border-double border-2 border-gray-800"><% work.proofreader_names.each do |name| %><div><%= name %></div><% end %></td>
+          <td class="bg-white border-double border-2 border-gray-800"><% work.non_author_names.each do |name| %><div><%= name %></div><% end %></td>
         </tr>
         <% end %>
 

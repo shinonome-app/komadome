@@ -28,7 +28,7 @@
         ／
         <a class="text-blue-700 hover:text-gray-100 hover:bg-blue-700 visited:text-purple-600 underline" href="/index_pages/index_all.html">全</a>
         ●
-        <a class="text-blue-700 hover:text-gray-100 hover:bg-blue-700 visited:text-purple-600 underline" href="/index_pages/person<%= author.id %>.html#sakuhin_list_2">作家作品別リスト</a>
+        <a class="text-blue-700 hover:text-gray-100 hover:bg-blue-700 visited:text-purple-600 underline" href="/index_pages/person<%= author.id %>.html#sakuhin_list_2">作家別作品リスト</a>
       </span>
       <span class="pr-3">
         ●
@@ -67,7 +67,7 @@
           <td class="bg-white border-double border-2 border-gray-800 text-right"><%= work_index + 1 + ((pagy.page - 1) * pagy.limit) %></td>
           <td class="bg-white border-double border-2 border-gray-800"><%= work.title %>(<%= work.id %>)<br><%= work.subtitle %></td>
           <td class="bg-white border-double border-2 border-gray-800"><%= work.kana_type.name %></td>
-          <td class="bg-white border-double border-2 border-gray-800"><%= work.translator_text %></td>
+          <td class="bg-white border-double border-2 border-gray-800"><% work.non_author_names(with_id: true).each do |name| %><div><%= name %></div><% end %></td>
           <td class="bg-white border-double border-2 border-gray-800"><%= work.inputer_text %><br><%= work.proofreader_text %></td>
           <td class="bg-white border-double border-2 border-gray-800"><%= work.work_status.name %><br><%= work.started_on.strftime("%F") %></td>
           <td class="bg-white border-double border-2 border-gray-800"><%= work.first_teihon&.title %><br><%= work.first_teihon&.publisher %></td>
