@@ -94,8 +94,9 @@ namespace :build do
       current_year = Time.zone.now.year
       builder.build_html(paths: ['soramoyou/soramoyouindex.html'])
 
-      begin_year = Pages::NewsEntries::IndexYearPageComponent::BEGIN_YEAR
-      paths = (begin_year..current_year).map { |year| "soramoyou/soramoyou#{year}.html" }
+      # 1997〜2001 年のページは静的ファイルなので、作らない (FIRST_GENERATED_YEAR)
+      first_year = Pages::NewsEntries::IndexYearPageComponent::FIRST_GENERATED_YEAR
+      paths = (first_year..current_year).map { |year| "soramoyou/soramoyou#{year}.html" }
       builder.build_html(paths: paths)
     end
   end

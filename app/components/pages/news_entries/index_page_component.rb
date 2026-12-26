@@ -9,7 +9,7 @@ module Pages
         super
 
         @news_entries = NewsEntry.published.where('extract(year from published_on) = ?',
-                                                  year).order(published_on: :desc, id: :asc)
+                                                  year).newest_first
       end
     end
   end
