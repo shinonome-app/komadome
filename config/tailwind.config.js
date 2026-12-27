@@ -1,5 +1,3 @@
-const defaultTheme = require('tailwindcss/defaultTheme')
-
 module.exports = {
   content: [
     './app/helpers/**/*.rb',
@@ -21,9 +19,6 @@ module.exports = {
           },
         },
       }),
-      fontFamily: {
-        sans: ['Inter var', ...defaultTheme.fontFamily.sans],
-      },
     },
   },
   plugins: [
