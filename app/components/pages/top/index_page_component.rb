@@ -28,6 +28,16 @@ module Pages
           Work.published.count { |work| work.noncopyright? }
         end
       end
+
+      # 「歩みの記録」の記事へのリンク先。現行サイトと同じく、今年の記事は soramoyouindex.html、
+      # 過去の年の記事は soramoyouYYYY.html (NewsEntry#page_filename と同じ規則)。
+      def topic_path(news_entry)
+        if news_entry.current_year?
+          soramoyou_index_path(format: :html, anchor: news_entry.anchor)
+        else
+          soramoyou_year_path(year: news_entry.published_on.year, format: :html, anchor: news_entry.anchor)
+        end
+      end
     end
   end
 end
